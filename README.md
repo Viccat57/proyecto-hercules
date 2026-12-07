@@ -125,7 +125,9 @@ Principios: sin servidores encendidos 24/7, alertas de presupuesto desde el prim
 
 - [ ] Elegir pasarela de pagos (MercadoPago, PayPal, etc.).
 - [ ] Revisión legal del Tier 3 (fármacos).
-- [ ] Crear el proyecto en Jira y repartir tareas.
 - [ ] Definir el nombre definitivo (hoy "Proyecto Hércules").
 - [ ] Aprender el funcionamiento de Lambda para el backend.
+- [ ] Definir los componentes de cada página y globales.
+- [ ] Diseñar pestaña de clientes.
+- [ ] Agregar clientes desde un contacto de WhatsApp
 - [x] Divertirnos.
