@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RIV Trainer · Maqueta</title>
+<meta name="claude:search" content="Maqueta interactiva de RIV Trainer, una app móvil de entrenamiento con ligas por récords personales al estilo Duolingo. Tiene vista de coach (inicio, clientes, rutinas, nutrición) y vista de usuario (rutina, ligas, progreso, consejos) con cronómetro. Diseño plano tipo Windows 8.1 Metro en blanco y negro.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&display=swap">
+<style>
+:root{--bg:#e9e9e9;--paper:#fff;--ink:#000;--mute:#8a8a8a;--t1:#111;--t2:#2b2b2b;--t3:#4a4a4a;--t4:#9a9a9a;--on:#fff;--line:#d6d6d6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--paper:#0d0d0d;--ink:#fff;--mute:#8a8a8a;--t1:#f2f2f2;--t2:#d9d9d9;--t3:#b8b8b8;--t4:#7a7a7a;--on:#000;--line:#2a2a2a}}
+:root[data-theme="dark"]{--bg:#000;--paper:#0d0d0d;--ink:#fff;--mute:#8a8a8a;--t1:#f2f2f2;--t2:#d9d9d9;--t3:#b8b8b8;--t4:#7a7a7a;--on:#000;--line:#2a2a2a}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font-family:"Segoe UI","Open Sans",system-ui,sans-serif;font-weight:400;min-height:100vh;display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.top{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.top button{padding:8px 18px;border:2px solid var(--ink);font-weight:600}
+.top button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.phone{width:390px;max-width:100%;height:780px;max-height:calc(100vh - 90px);min-height:620px;background:var(--paper);border:10px solid #000;border-radius:22px;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 6px}
+.round{width:44px;height:44px;border-radius:50%;background:var(--paper);border:1px solid var(--line);font-size:20px;font-weight:600;display:grid;place-items:center}
+.avatar{width:64px;height:64px;border-radius:50%;background:#000;color:#fff;display:grid;place-items:center;font-weight:600;font-size:22px;border:3px solid var(--paper);outline:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;padding:0 16px;font-weight:600;letter-spacing:.14em}
+.brand i{display:block;width:34px;height:18px;background:var(--ink);clip-path:polygon(0 100%,18% 20%,45% 55%,100% 0,70% 100%)}
+.pivot{display:flex;gap:18px;overflow-x:auto;padding:4px 16px 10px;border-bottom:1px solid var(--line);scrollbar-width:none}
+.pivot::-webkit-scrollbar{display:none}
+.pivot button{font-size:38px;font-weight:300;color:var(--t4);white-space:nowrap;line-height:1.1}
+.pivot button[aria-selected=true]{color:var(--ink)}
+.body{flex:1;overflow-y:auto;padding:14px 16px 24px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tile{background:var(--t2);color:#fff;min-height:150px;padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;position:relative;font-size:16px}
+.tile.wide{grid-column:span 2;background:#000;min-height:190px}
+.tile b{font-size:44px;font-weight:300;line-height:1}
+.tile .g{font-size:46px;line-height:1}
+.tile:active{transform:scale(.97)}
+.tile.k1{background:var(--t1)}.tile.k2{background:var(--t3)}.tile.k3{background:var(--t4)}
+.tile.k4{background:var(--paper);color:var(--ink);border:2px solid var(--ink)}
+.flag{position:absolute;left:0;right:0;bottom:0;background:#fff;color:#000;font-size:12px;font-weight:600;padding:3px}
+h3{font-weight:300;font-size:26px;margin:4px 0 10px}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.sq{width:56px;height:56px;background:var(--t1);color:#fff;display:grid;place-items:center;font-weight:600;flex:none;font-size:18px}
+.sq.gif{background:repeating-linear-gradient(45deg,var(--t2) 0 8px,var(--t3) 8px 16px);font-size:12px;letter-spacing:.1em}
+.row .m{flex:1;min-width:0}.row .m div:first-child{font-size:17px}
+.sub{font-size:13px;color:var(--mute)}
+.num{font-size:22px;font-weight:300;text-align:right;line-height:1.1}
+.cta{display:block;width:100%;background:var(--ink);color:var(--paper);padding:14px;font-weight:600;margin-top:12px;text-align:center}
+.cta.ghost{background:none;color:var(--ink);border:2px solid var(--ink)}
+.stats{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.chip{display:flex;align-items:center;gap:8px;font-size:15px}
+.chip b{font-size:34px;font-weight:300}
+.liga{border:2px solid var(--ink);padding:6px 12px;font-weight:600;background:var(--ink);color:var(--paper)}
+.banner{background:#000;color:#fff;padding:14px 16px;margin-bottom:6px}
+.banner b{display:block;font-size:30px;font-weight:300;line-height:1.1}
+.seg{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.seg button{border:2px solid var(--ink);padding:5px 12px;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.rank{display:flex;align-items:center;gap:10px;padding:9px 12px;margin-bottom:4px;background:var(--t1);color:#fff}
+.rank.me{background:#fff;color:#000;outline:2px solid #000;outline-offset:-2px}
+.rank .p{width:26px;font-size:20px;font-weight:300}.rank .n{flex:1}
+.rank .v{font-weight:600}
+.step{display:flex;gap:6px;margin:8px 0}
+.step button{flex:1;padding:10px 0;border:2px solid var(--ink);font-weight:600}
+.step button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.clock{width:200px;height:200px;border-radius:50%;border:6px solid var(--ink);margin:6px auto;display:grid;place-items:center;font-size:50px;font-weight:300;font-variant-numeric:tabular-nums;position:relative}
+.clock.run{animation:pulse 1s steps(2) infinite}
+@keyframes pulse{50%{border-color:var(--mute)}}
+@media (prefers-reduced-motion:reduce){.clock.run{animation:none}}
+.ad{margin-top:14px;background:var(--t4);color:#000;text-align:center;padding:16px;font-weight:600;font-size:14px}
+.ad small{display:block;font-weight:400}
+.over{position:absolute;inset:0;background:var(--paper);display:flex;flex-direction:column;z-index:5}
+.over .body{padding-top:6px}
+.back{padding:14px 16px;font-size:16px;text-align:left}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#000;color:#fff;padding:16px;z-index:9;max-height:80%;overflow-y:auto}
+.sheet h4{font-weight:300;font-size:26px;margin-bottom:8px}
+.sheet button.o{display:block;width:100%;text-align:left;padding:12px 0;border-bottom:1px solid #333;font-size:16px}
+.plan{padding:10px 0;border-bottom:1px solid #333}.plan b{font-weight:600}.plan span{display:block;font-size:13px;color:#aaa}
+.legal{font-size:12px;color:var(--mute);margin-top:8px}
+.note{max-width:390px;text-align:center;font-size:13px;color:var(--mute)}
+@media (max-width:460px){body{padding:8px}.phone{border-width:0;border-radius:0;height:calc(100vh - 80px)}.pivot button{font-size:32px}}
+</style>
+</head>
+<body>
+<div class="top" role="group" aria-label="Vista">
+ <button id="bc" aria-pressed="true">coach</button>
+ <button id="bu" aria-pressed="false">usuario</button>
+ <button id="bt" aria-pressed="false">tema</button>
+</div>
+<main class="phone" id="app" aria-live="polite"></main>
+<p class="note">Maqueta de “Proyecto Hércules” (RIV Trainer). Los datos son de ejemplo y nada se guarda.</p>
+
+<script>
+const $=s=>document.querySelector(s);
+const T={coach:['inicio','clientes','rutinas','nutrición'],user:['rutina','ligas','progreso','consejos']};
+const S={role:'coach',tab:0,ex:null,sheet:null,filt:0,sec:30,left:30,run:false,iv:null,set:0};
+const EX=[['Press de banca','3 series · 12 rep'],['Press inclinado','2 series · 8 rep'],['Fondos asistidos','2 series · 10 rep'],['Elevaciones laterales','4 series · 15 rep'],['Caminadora','30 min']];
+const CL=[['MR','Mariana R.','Coach','oro 2'],['JP','Jorge P.','Básica','plata 1'],['LS','Lucía S.','Gratuito','bronce 3'],['DG','Diego G.','Coach','oro 1'],['AV','Ana V.','Básica','plata 3'],['EC','Erick C.','Gratuito','bronce 1']];
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const tile=(c,g,t,x='')=>`<button class="tile ${c}" data-go="${t}">${g}<span>${t}</span>${x}</button>`;
+
+function coachView(){
+ const t=S.tab;
+ if(t==0) return `<div class="grid">
+  <button class="tile wide" data-sheet="ia"><span class="g">✦</span><span>crear con ia</span></button>
+  <button class="tile k1" data-tab="1"><span class="g">☻</span><b>6</b><span>clientes</span></button>
+  <button class="tile k2" data-tab="2"><span class="g">▮▮</span><b>9</b><span>rutinas</span></button>
+  <button class="tile k3" data-tab="3"><span class="g">●</span><b>3</b><span>dietas</span><span class="flag">2 sin dieta</span></button>
+  <button class="tile k4" data-sheet="ligas"><span class="g">▲</span><span>ligas</span></button></div>`;
+ if(t==1) return `<h3>clientes</h3>${CL.map(c=>`<button class="row" data-sheet="cli:${c[1]}"><div class="sq">${c[0]}</div><div class="m"><div>${c[1]}</div><div class="sub">${c[2]}</div></div><div class="num">${c[3]}</div></button>`).join('')}
+  <button class="cta" data-sheet="add">+ agregar cliente</button>`;
+ if(t==2) return `<h3>rutinas</h3>${['Empuje · día 1','Tirón · día 2','Pierna · día 3','Full body','Core y cardio','Principiante A','Principiante B','Volumen','Definición'].map((r,i)=>`<div class="row"><div class="sq">${i+1}</div><div class="m"><div>${r}</div><div class="sub">${5+i%3} ejercicios</div></div><div class="num">${2+i%4}<div class="sub">clientes</div></div></div>`).join('')}
+  <button class="cta" data-sheet="ia">✦ crear con ia</button><button class="cta ghost" data-sheet="add">+ rutina nueva</button>`;
+ return `<h3>nutrición</h3>${[['Déficit suave','2 clientes'],['Mantenimiento','1 cliente'],['Volumen limpio','sin asignar']].map(d=>`<div class="row"><div class="sq">●</div><div class="m"><div>${d[0]}</div><div class="sub">${d[1]}</div></div></div>`).join('')}
+  <div class="row"><div class="sq">!</div><div class="m"><div>2 clientes sin dieta</div><div class="sub">Lucía S. · Erick C.</div></div></div>
+  <button class="cta">asignar dieta</button><p class="legal">Cálculo energético y raciones equivalentes llegan en la Fase 3.</p>`;
+}
+
+function userView(){
+ const t=S.tab;
+ if(t==0) return `<div class="stats"><div class="chip"><b>3</b>días de racha</div><div class="avatar">TÚ</div><div class="liga">oro 2</div></div>
+  <div class="banner"><span class="sub">hoy</span><b>Empuje · día 1</b><span class="sub">5 ejercicios · ~55 min</span></div>
+  ${EX.map((e,i)=>`<button class="row" data-ex="${i}"><div class="sq gif">GIF</div><div class="m"><div>${e[0]}</div><div class="sub">${e[1]}</div></div><div class="num">›</div></button>`).join('')}
+  <div class="ad">#anuncio<small>Plan gratuito · quita los anuncios con Básica</small></div>`;
+ if(t==1){const f=['máquina','grupo muscular','ejercicio'];
+  const R=[['Mariana R.','102 kg'],['Tú','95 kg'],['Diego G.','92 kg'],['Jorge P.','88 kg'],['Ana V.','80 kg']];
+  return `<h3>ligas</h3><div class="seg">${f.map((x,i)=>`<button data-f="${i}" aria-pressed="${S.filt==i}">${x}</button>`).join('')}</div>
+  <div class="banner"><span class="sub">${['Prensa de pierna','Pecho','Press de banca'][S.filt]}</span><b>liga oro 2</b><span class="sub">faltan 5 kg de PR para subir a oro 1</span></div>
+  ${R.map((r,i)=>`<div class="rank ${r[0]=='Tú'?'me':''}"><span class="p">${i+1}</span><span class="n">${r[0]}</span><span class="v">${r[1]}</span></div>`).join('')}
+  <p class="sub" style="margin-top:10px">bronce · plata · oro · platino · diamante</p>`}
+ if(t==2) return `<h3>progreso</h3><div class="grid">
+  <div class="tile k1" style="min-height:110px"><b>95</b><span>PR press de banca (kg)</span></div>
+  <div class="tile k2" style="min-height:110px"><b>12</b><span>sesiones este mes</span></div></div>
+  <h3 style="margin-top:16px">mediciones</h3>
+  ${[['Peso','78.4 kg'],['Cintura','82 cm'],['Pecho','101 cm'],['Brazo','36 cm']].map(m=>`<div class="row"><div class="m">${m[0]}</div><div class="num">${m[1]}</div></div>`).join('')}
+  <button class="cta">+ registrar medición</button>`;
+ return `<h3>consejos</h3>${[['Calienta 5 minutos antes de la primera serie','Gimnasio'],['Anota cada PR al terminar la serie','Progreso'],['Descansa 60–90 s entre series pesadas','Descanso'],['Hidrátate durante la sesión','Hábitos']].map((c,i)=>`<div class="row"><div class="sq gif">GIF</div><div class="m"><div>${c[0]}</div><div class="sub">${c[1]}</div></div></div>`).join('')}`;
+}
+
+function exView(){
+ const e=EX[S.ex];
+ return `<div class="over"><button class="back" data-back>‹ rutina</button><div class="body">
+ <h3>${e[0]}</h3><div class="sub" style="margin-bottom:8px">${e[1]}</div>
+ <div class="sq gif" style="width:100%;height:120px">GIF</div>
+ <div class="clock ${S.run?'run':''}" id="clk">${fmt(S.left)}</div>
+ <div class="step" role="group" aria-label="Duración">${[30,60,90].map(s=>`<button data-sec="${s}" aria-pressed="${S.sec==s}">${s} s</button>`).join('')}</div>
+ <div class="step"><button data-run style="background:var(--ink);color:var(--paper)">${S.run?'pausar':'iniciar'}</button><button data-reset>reiniciar</button></div>
+ <button class="row" data-set style="margin-top:6px"><div class="sq">${S.set}</div><div class="m"><div>series hechas</div><div class="sub">toca para sumar una serie</div></div><div class="num">+</div></button>
+ <div class="ad">#anuncio<small>Plan gratuito</small></div></div></div>`;
+}
+
+function sheetView(){
+ const s=S.sheet; if(!s) return '';
+ let h='';
+ if(s=='ia') h='<h4>crear con ia</h4><p class="sub">Describe el objetivo y el nivel. La IA arma una rutina y los consejos de seguridad quedan fijos en el código.</p><button class="o">Rutina nueva</button><button class="o">Ajustar una existente</button>';
+ else if(s=='add') h='<h4>agregar cliente</h4><button class="o">Desde un contacto de WhatsApp</button><button class="o">Escribir datos a mano</button>';
+ else if(s=='ligas') h='<h4>ligas</h4><p class="sub">Los clientes suben de liga con sus PRs, por máquina, grupo muscular o ejercicio.</p>';
+ else if(s=='menu') h='<h4>planes</h4><div class="plan"><b>Gratuito</b><span>Funciones base con anuncios</span></div><div class="plan"><b>Tier 1 · Básica</b><span>Lo mismo, sin anuncios</span></div><div class="plan"><b>Tier 2 · Coach</b><span>Seguimiento personalizado</span></div><div class="plan"><b>Tier 3 · Fármacos</b><span>Registro manual · pendiente de revisión legal</span></div>';
+ else if(s.startsWith('cli:')) h=`<h4>${s.slice(4)}</h4><button class="o">Ver rutina</button><button class="o">Asignar dieta</button><button class="o">Ver progreso</button>`;
+ return `<div class="sheet" role="dialog">${h}<button class="o" data-close style="border:0;color:#aaa">cerrar</button></div>`;
+}
+
+function render(){
+ const r=S.role,tabs=T[r];
+ $('#app').innerHTML=`<div class="bar"><button class="round" data-sheet="menu" aria-label="Planes">≡</button><div class="avatar">${r=='coach'?'C':'TÚ'}</div><button class="round" data-sheet="menu" aria-label="Más">···</button></div>
+ <div class="brand"><i></i>RIV TRAINER</div>
+ <div class="pivot" role="tablist">${tabs.map((t,i)=>`<button role="tab" data-tab="${i}" aria-selected="${S.tab==i}">${t}</button>`).join('')}</div>
+ <div class="body">${r=='coach'?coachView():userView()}</div>${S.ex!==null?exView():''}${sheetView()}`;
+ $('#bc').setAttribute('aria-pressed',r=='coach');$('#bu').setAttribute('aria-pressed',r=='user');
+}
+function tick(){clearInterval(S.iv);if(!S.run)return;S.iv=setInterval(()=>{S.left--;if(S.left<=0){S.left=0;S.run=false;clearInterval(S.iv);render();return}const c=$('#clk');if(c)c.textContent=fmt(S.left)},1000)}
+
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('button');if(!b)return;
+ const d=b.dataset;
+ if(b.id=='bc'||b.id=='bu'){S.role=b.id=='bc'?'coach':'user';S.tab=0;S.ex=null;S.sheet=null;S.run=false;tick()}
+ else if(b.id=='bt'){const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=dark?'light':'dark';return}
+ else if('tab' in d){S.tab=+d.tab}
+ else if('go' in d){}
+ else if('sheet' in d){S.sheet=d.sheet}
+ else if('close' in d){S.sheet=null}
+ else if('ex' in d){S.ex=+d.ex;S.left=S.sec;S.set=0;S.run=false}
+ else if('back' in d){S.ex=null;S.run=false;tick()}
+ else if('f' in d){S.filt=+d.f}
+ else if('sec' in d){S.sec=+d.sec;S.left=S.sec;S.run=false;tick()}
+ else if('run' in d){if(S.left==0)S.left=S.sec;S.run=!S.run;tick()}
+ else if('reset' in d){S.left=S.sec;S.run=false;tick()}
+ else if('set' in d){S.set++}
+ else return;
+ render();
+});
+render();
+</script>
+</body>
+</html>
