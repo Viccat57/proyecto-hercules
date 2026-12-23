@@ -13,7 +13,7 @@ Que entrenar sea tan constante y adictivo como una lección de Duolingo: el usua
 ## Funcionalidades principales
 
 | Área | Descripción |
-|---|---|
+| --- | --- |
 | **Rutinas y consejos** | Rutinas por días y ejercicios, descansos, consejos prácticos de gimnasio, con imágenes o GIFs ligeros. |
 | **Cronómetro nativo** | Cronómetro integrado en la pantalla que muestra los ejercicios. |
 | **Seguimiento** | Registro de avances, mediciones corporales y sesiones. |
@@ -24,7 +24,7 @@ Que entrenar sea tan constante y adictivo como una lección de Duolingo: el usua
 ## Modelo de negocio
 
 | Plan | Contenido |
-|---|---|
+| --- | --- |
 | **Gratuito** | Funcionalidad base, con publicidad integrada en el front-end. |
 | **Tier 1 – Básica** | La misma funcionalidad, sin anuncios. |
 | **Tier 2 – Coach** | Seguimiento personalizado por un coach. |
@@ -35,7 +35,7 @@ Que entrenar sea tan constante y adictivo como una lección de Duolingo: el usua
 ## Arquitectura
 
 | Componente | Servicio |
-|---|---|
+| --- | --- |
 | API | Amazon API Gateway |
 | Backend | AWS Lambda |
 | Autenticación | Amazon Cognito |
@@ -46,6 +46,57 @@ Que entrenar sea tan constante y adictivo como una lección de Duolingo: el usua
 | IA (Fase 3) | API externa o Amazon Bedrock (pago por token) |
 
 Principios: sin servidores encendidos 24/7, alertas de presupuesto desde el primer día y credenciales gestionadas de forma segura.
+
+---
+
+## Stack del frontend móvil
+
+| Componente | Tecnología |
+| --- | --- |
+| Framework | React Native con [Expo](https://expo.dev) (SDK 58) |
+| Lenguaje | TypeScript |
+| Navegación | Expo Router (rutas por archivos en `src/app`) |
+| Gestor de paquetes | pnpm |
+
+## Cómo correr la app
+
+### Requisitos
+
+- [Node.js](https://nodejs.org) (versión LTS)
+- [pnpm](https://pnpm.io/installation)
+- La app **Expo Go** en tu teléfono (App Store o Google Play), o un emulador de Android/iOS, recuerda desactivar la actualización automática para que no se actualice y enfrentar problemas de que no corra con versiones anteriores a SDK 59
+
+### Instalación y arranque
+
+```bash
+git clone <url-del-repo>
+cd proyecto-hercules
+pnpm install
+pnpm start
+```
+
+Se abrirá Expo en la terminal con un código QR:
+
+- **Android:** escanéalo desde la app Expo Go.
+- **iPhone:** escanéalo con la cámara y abre el enlace en Expo Go.
+
+Tu teléfono y tu computadora deben estar en la **misma red wifi**. Si Windows pregunta por el firewall, permite el acceso. También puedes presionar `a` en la terminal para abrir un emulador de Android, o `i` para el simulador de iOS (solo en Mac).
+
+### Comandos útiles
+
+| Comando | Para qué sirve |
+| --- | --- |
+| `pnpm start` | Inicia el servidor de desarrollo |
+| `pnpm start --clear` | Lo inicia limpiando la caché (útil si algo se queda "pegado") |
+| `pnpm expo install <paquete>` | Instala una librería con la versión compatible con el SDK de Expo |
+| `pnpm exec tsc --noEmit` | Revisa los tipos de TypeScript |
+
+> Este proyecto usa **pnpm**. No uses `npm` ni `npx`: reemplaza `npx expo ...` por `pnpm expo ...`.
+
+### Problemas comunes
+
+- **El QR no conecta:** revisa que estén en la misma red y que el firewall no bloquee a Node.
+- **Errores raros después de cambiar de rama o instalar algo:** corre `pnpm install` y luego `pnpm start --clear`.
 
 ---
 
